@@ -1,0 +1,20 @@
+The term "Galaxy Pairs" is as straight forward as it sounds. The conceptual idea behind it's consideration as a method for probing is simple, if two galaxies are in close physical proximity, they would interact due to gravity and coalesce over time to form one galaxy that is more massive and evolved than either of it's progenitors. 
+
+#Conceptual Step-wise procedure towards finding galaxy pairs#
+###Preparation###
+Okay ! You have get some thing straight before diving into finding galaxy pairs. Here are some questions you need to ask yourself and have an answer ready in your mind.
+**1. What is the sample among which you want to constrain merging ?** :  
+Usually, the galaxy(galaxies) of interest are chosen to galaxy A (in above example). Usually studies employ a mass limit/magnitude limit above which they want to constrain the amount of merging happening (among these galaxies). Magnitude limit is usually representative of the most common (brightness wise) at a given redshift. It is also referred to as M* (See schechter function). The mass or magnitude that can be chosen depends closely on the completeness limits of the survey. It is also closely linked to the kind of merging are you trying to probe. See below section.
+
+###Finding Projected Pairs ###
+Conceptually, how to find this? As a start, first step is to select galaxies that have companions within close projected proximity. For example, let us consider galaxy A and i look for another galaxy within a specified projected separation to this galaxy. Let us say galaxy A has galaxy B in its close projected proximity (say 20 kpc). 
+
+Let me clarify few things before moving forward. 
+
+Once you have the sample of galaxies, among which you want find the fraction of them having close projected companion, you do the following :   
+1. Use the sample of interested galaxies (I) as main data, cross compare with the total galaxy sample (II)  
+2. For each entry in  I and II you would have galaxy A and B (possible companion)  
+3. Use the RA and DEC of galaxies A and B, find the angular separation (AS), preferred in arcsec  
+4. Using the redshift of the galaxy A, find the scale (PS; kpc/arcsec).  
+5. Product of AS and scale PS gives you the projected distance b/w galaxies A and B  
+6. You would consider B to be a possible companion if it lies within the assumed projected separation (you need to decide, for additional details see below) 
