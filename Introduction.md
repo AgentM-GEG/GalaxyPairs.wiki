@@ -1,2 +1,1 @@
-Introduction
 Galaxy merging is thought to play an important role in the evolution of several key properties of the galaxies over cosmic times. Understanding it's importance/contribution at different stages of the universe is necessary.
