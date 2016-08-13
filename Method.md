@@ -19,7 +19,7 @@ Once you have the sample of galaxies, among which you want find the fraction of 
 5. Product of AS and scale PS gives you the projected distance b/w galaxies A and B  
 6. You would consider B to be a possible companion if it lies within the assumed projected separation (you need to decide, for additional details see below) 
 
-Here is a link to the code for finding angular separation (AS) 
+Here is a link to the code for finding angular separation (AS) [Angular Separation](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes)
 
 To find the PS at any given redshift : 
 
