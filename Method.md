@@ -2,8 +2,23 @@ The term "Galaxy Pairs" is as straight forward as it sounds. The conceptual idea
 
 #Conceptual Step-wise procedure towards finding galaxy pairs#
 ###Preparation###
-Okay ! You have get some things straight before diving into finding galaxy pairs. Here are some questions you need to ask yourself and have an answer ready in your mind.  
-**1. What is the sample among which you want to constrain merging ?** :    
+Okay ! You have to get some things straight before diving into finding galaxy pairs. Here are some questions you need to ask yourself and have an answer ready in your mind.  
+
+**1. Types of merging, introduction to mass, luminosity and flux ratios** :
+
+There are two kinds of galaxy merging, usually classified according to their importance and specific contribution towards evolution of galaxy properties. They are,
+
+i. Major merging  
+ii. Minor merging  
+
+**i. Major merging** :
+
+If the merging process happens among two similar mass galaxies, then it is termed as major merging. It is thought to play an important role in the mass growth, morphological transformations of massive galaxies. They are also thought to induce extreme activities such as Starbursts and AGN activity. How would can one quantitatively measure the similarity in masses between the two galaxies? The answer is to use mass, luminosity or flux ratios. In literature, to probe/select major mergers, a range of these ratios (host : companion) are considered, i..e.. (1:2) to (1:4). For example a galaxy A has mass 2E10 Msun, then another galaxy that is merging with it can be called as major merger if it's mass is atleast 5E9 Msun. 
+
+>Note  : If B is massive than A, then B becomes host galaxy. 
+
+
+**2. What is the sample among which you want to constrain merging ?** :    
 Usually, the galaxy(galaxies) of interest are chosen to galaxy A (in above example). Usually studies employ a mass limit/magnitude limit above which they want to constrain the amount of merging happening (among these galaxies). Magnitude limit is usually representative of the most common (brightness wise) at a given redshift. It is also referred to as M* (See Schechter function). The mass or magnitude that can be chosen depends closely on the completeness limits of the survey. It is also closely linked to the kind of merging are you trying to probe. See below section.
 
 ###Finding Projected Pairs ###
