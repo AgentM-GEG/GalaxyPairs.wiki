@@ -19,17 +19,12 @@ Once you have the sample of galaxies, among which you want find the fraction of 
 5. Product of AS and scale PS gives you the projected distance b/w galaxies A and B  
 6. You would consider B to be a possible companion if it lies within the assumed projected separation (you need to decide, for additional details see below) 
 
-Here is a simple code that is used to find the angular separation, given the RA and DEC of galaxies.
-```python
-def angularSeparation(obj1, obj2):  
-    '''  
-    Outputs the angular separation (radians) between object 1 and 2.  
-    '''  
-    dRA = ((obj2[0] - obj1[0])**2)**(0.5)  
-    dDEC = ((obj2[1] - obj1[1])**2)**(0.5)  
-    avgDEC = (obj1[1] + obj2[1]) / 2.0  
-    return ((dDEC**2 + (dRA * np.cos(avgDEC))**2)**(0.5))
-```
+Here is a link to the code for finding angular separation (AS) 
+
 To find the PS at any given redshift : 
-Note : You can write your own code using basic cosmology  
-The standard tool on the web is to use the cosmology calculator (python version). The following code is taken from  Wright (2006, PASP, 118, 1711) [Cosmology calculator](http://www.astro.ucla.edu/~wright/CosmoCalc.html). Go to the following page to get the code   
+
+>Note : You can write your own code using basic cosmology
+  
+Or else, the standard tool on the web is to use the cosmology calculator (python version). The following code is taken from  Wright (2006, PASP, 118, 1711) [Cosmology calculator](http://www.astro.ucla.edu/~wright/CosmoCalc.html). 
+
+Go to the following page to get the code   [Link to cosmocalc.py](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes)
