@@ -27,4 +27,4 @@ To find the PS at any given redshift :
   
 Or else, the standard tool on the web is to use the cosmology calculator (python version). The following code is taken from  Wright (2006, PASP, 118, 1711) [Cosmology calculator](http://www.astro.ucla.edu/~wright/CosmoCalc.html). 
 
-Go to the following page to get the code   [Link to cosmocalc.py](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes)
+Go to the following page to get the code   [Link to cosmocalc.py](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes#cosmology-calculator)
