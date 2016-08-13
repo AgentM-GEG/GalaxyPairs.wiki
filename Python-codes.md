@@ -18,3 +18,17 @@ import cosmocalc #imports the file as a module, don't have to mention .py
 cosmology = cosmocalc.cosmocalc(redshift_host,70,WM=0.3,WV=0.7)
 PS = cosmology['PS_kpc'] # Look at the code, you should find several estimates from the cosmology that you can call
 ```
+
+**Angular Separation**
+
+Here is a simple code that is used to find the angular separation, given the RA and DEC of galaxies.
+```python
+def angularSeparation(obj1, obj2):  
+    '''  
+    Outputs the angular separation (radians) between object 1 and 2.  
+    '''  
+    dRA = ((obj2[0] - obj1[0])**2)**(0.5)  
+    dDEC = ((obj2[1] - obj1[1])**2)**(0.5)  
+    avgDEC = (obj1[1] + obj2[1]) / 2.0  
+    return ((dDEC**2 + (dRA * np.cos(avgDEC))**2)**(0.5))
+```
