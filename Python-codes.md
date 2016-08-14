@@ -183,4 +183,32 @@ If you want to be fancy in writing your code, you might want to write a 4-5 line
 # this will basically create a subset of your main data with given conditions.
 ```
 
+##Binomial confidence intervals :  
 
+Let us say for you task, you are counting something. Lets say there are M apples in a basket. Among these there can be good or bad apples. Lets say you have counted and found "n" apples that are bad. You would say that n/M fraction of the total apples can be bad. But there is a certain random uncertainty associated to it. Usually you can find Poisson errors for the "n" and define error. Another method is to use binomial errors, which is basically a coin flip methodology. Here is a code that gives you X% confidence intervals for the number fractions.
+
+```python
+def confidenceInterval(x, n, confidence):
+    '''
+    see http://www.statisticshowto.com/how-to-find-a-confidence-interval/
+
+    z for given sigma levels:
+    1-sig = 68% z = 0.994
+    2-sig = 95% z = 1.960
+    '''
+    fraction = (x * n**-1)
+    standard_error = ((fraction * (1 - fraction))**0.5 * (n**-0.5))
+
+    # what confidence do you want? 0.68 corresponds to 68% confidence and so on. 
+    # see the above mentioned link to go look at tables for other confidence levels. 
+    if confidence == 0.68:
+        z = 0.994
+    elif confidence == 0.95:
+        z = 1.960
+
+    error = z * standard_error
+    return error
+```
+> Note the error is symmetric. However you will see in some papers that they have upper and lower errors that are usually asymmetric. These are usually Poisson errors, and will be covered next
+
+  
