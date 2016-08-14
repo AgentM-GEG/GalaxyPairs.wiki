@@ -60,8 +60,16 @@ Usually, the galaxy(galaxies) of interest are chosen to galaxy A (in above examp
 
 **5. Deciding Max and Min probable projected separations** : 
 
+Our main goal is to find amount of merging and estimate the merger rates. Finding the number of galaxies in pairs/number of pairs is an intermediate but important step. 
+
+The maximum separation selection mostly depends on the time taken by galaxies separated by a certain separation to merge. If two galaxies have large separations, then the time for which they would merge would be larger. So, they would contribute less towards the merger rates. Hence, in literature, usually a decision is made on the max separation based a similar discussion as above. However, the minimum separation is decided using the completeness argument mentioned above, such that blending between sources in close projection is not an issue. Select min separation as twice the median size of galaxies at both ends of redshift limits (Have to properly phrase this).
+
+>Note: Look for some papers that talk about this. eg., Man et al. 2014
+
+
+
 ###Finding Projected Pairs ###
-Conceptually, how to find this? As a start, first step is to select galaxies that have companions within close projected proximity. For example, let us consider galaxy A and i look for another galaxy within a specified projected separation to this galaxy. Let us say galaxy A has galaxy B in its close projected proximity (say 20 kpc). 
+Conceptually, how to find this? As a start, first step is to select galaxies that have companions within close projected proximity. For example, let us consider galaxy A and i look for another galaxy within a specified projected separation to this galaxy. Let us say galaxy A has galaxy B in its close projected proximity (say < max assumed separation), i select the A and B as host and companions involved in projected pair. 
 
 Let me clarify few things before moving forward. 
 
@@ -82,3 +90,13 @@ To find the PS at any given redshift :
 Or else, the standard tool on the web is to use the cosmology calculator (python version). The following code is taken from  Wright (2006, PASP, 118, 1711) [Cosmology calculator](http://www.astro.ucla.edu/~wright/CosmoCalc.html). 
 
 Go to the following page to get the code   [Link to cosmocalc.py](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes#cosmology-calculator)
+
+If you have reached this step you should be able to have enough machinery to generate a pair catalog that contains projected pairs within a certain projected separation selection.
+
+>Note : A galaxy can be paired to more than one galaxy, hence make arrangements to create multiple items for each galaxy. We will get to the issue of how to count them later. Also, make arrangements such that, if you have an entry A-B in your list of projected pairs, B-A is not included. A trick to make things easier is to make the host galaxy entry to be the massive one.
+
+This information is at a sufficient level for you write your own code that does the task. Remember, at this point you will have, galaxy sample of interest (massive galaxies), total galaxy sample and a projected pair catalog generated using the first two.
+
+>Note : Make sure you have thrown out bad galaxies or in other words, those that have bad data (using some flags etc.).
+
+In case you want to test your results against mine. Follow to this function outputs the projected pairs withing 50 kpc, given the two aforementioned catalogs.  
