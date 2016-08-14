@@ -120,4 +120,4 @@ The best way is to write a function that goes to each entry and asks the necessa
 
 >Note : Maintain a dynamic list that contains the galaxies that are counted. You can use this to make sure that a galaxy is not counted twice if it appears somewhere else in the list and satisfies all the criteria with another galaxy.
 
-You are encouraged to write your own code, for comparison to mine you can use this following code link
+You are encouraged to write your own code, for comparison to mine you can use this following code link [gals_in_pairs.py](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes#galaxies-in-pairs-function-)
