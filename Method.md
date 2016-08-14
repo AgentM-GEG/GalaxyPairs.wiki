@@ -4,22 +4,61 @@ The term "Galaxy Pairs" is as straight forward as it sounds. The conceptual idea
 ###Preparation###
 Okay ! You have to get some things straight before diving into finding galaxy pairs. Here are some questions you need to ask yourself and have an answer ready in your mind.  
 
+>An Advice : Make sure you nail these things before you dive into the analysis. You don't want to come back to this step after you realize some things are off.
+
 **1. Types of merging, introduction to mass, luminosity and flux ratios** :
 
-There are two kinds of galaxy merging, usually classified according to their importance and specific contribution towards evolution of galaxy properties. They are,
+There are two kinds of galaxy merging, usually classified according to their importance and specific contribution towards evolution of galaxy properties. You have to decide what kind of merging do you want to probe. They are,
 
 i. Major merging  
 ii. Minor merging  
 
-**i. Major merging** :
+###i. Major merging :
 
 If the merging process happens among two similar mass galaxies, then it is termed as major merging. It is thought to play an important role in the mass growth, morphological transformations of massive galaxies. They are also thought to induce extreme activities such as Starbursts and AGN activity. How would can one quantitatively measure the similarity in masses between the two galaxies? The answer is to use mass, luminosity or flux ratios. In literature, to probe/select major mergers, a range of these ratios (host : companion) are considered, i..e.. (1:2) to (1:4). For example a galaxy A has mass 2E10 Msun, then another galaxy that is merging with it can be called as major merger if it's mass is atleast 5E9 Msun. 
 
 >Note  : If B is massive than A, then B becomes host galaxy. 
 
+###ii. Minor merging : 
 
-**2. What is the sample among which you want to constrain merging ?** :    
-Usually, the galaxy(galaxies) of interest are chosen to galaxy A (in above example). Usually studies employ a mass limit/magnitude limit above which they want to constrain the amount of merging happening (among these galaxies). Magnitude limit is usually representative of the most common (brightness wise) at a given redshift. It is also referred to as M* (See Schechter function). The mass or magnitude that can be chosen depends closely on the completeness limits of the survey. It is also closely linked to the kind of merging are you trying to probe. See below section.
+In contrary to above, if the process occurs among two galaxies where the companion galaxy is comparatively less massive than the host, it is termed as minor merger. This process is mostly thought to contribute towards building outer envelopes of galaxies, resulting in size growth. Since the companion is insignificant in terms of mass when compared to the host galaxy, it will not contribute towards mass increase. In literature, the mass ratio ranges >4, usually from 4 to 10 are considered to be minor mergers. For example, similar to the above example, if a galaxy is also merging with A, for it to be called as minor merger, it needs to have a mass atleast greater than 2E9 Msun and less than 5E9.
+
+> Note : Some studies choose to study major merging or minor merging and sometimes they cover both. In such cases they term it as Total merging.
+
+Depending on what you have chosen, the corresponding mass ratios bounds will be important in choosing a mass limit for your sample (In the next step).
+
+**2. What is possible redshift range** :  
+
+Choosing a redshift range in which you want to do the study is also a really important step. Again, there are many things that can lead to a proper decision. Some sub questions that you need to ask yourself are
+
+1. What is the survey area coverage?  
+2. What is the survey limiting magnitude ? or How deep is the survey ? (In a sense magnitude completeness)
+3. What is the resolution of imaging (FWHM) ?
+
+The volume probed (by your survey) at different redshifts is important. You don't want to go arbitrarily low redshifts as the volume probed can become small that sample variance effects can impact further analysis. Also, keeping in mind the FWHM, at lower redshifts, there can be an issue of a source being broken into multiples and can lead to blending issues. This should also be taken into consideration when considering the lower limit of redshift. The limiting magnitude, in a sense will limit the upper redshift limit beyond which you are not complete to objects beyond a certain brightness limit.
+
+**3. Completeness** :  
+
+This is what sample completeness or being "complete" means : Let us say you want to measure some property of galaxies with mass 2E10, and i say that my sample is complete. This means that in my survey, i have detected all the 2E10 Msun galaxies and did not miss any. If this is satisfied, say we are not complete, whatever property you are measuring is not taking into account the total possible sample, thereby causing a possible bias.
+
+Another example, if let us say in a survey, you find it quoting that 1E10 Msun galaxies are 90% complete at a redshift z~1.5 . That means, your sample includes 90% of the total possible 1E10 Msun galaxies at z=1.5.
+
+There are various parameters on which the completeness of the sample depends upon. Sersic index, magnitude, effective radius (size) etc. The sersic index comes into picture because of the surface brightness (mag/area). You can have galaxies whose light is concentrated and those that have larger area (lower surface brightness). These lower surface brightness galaxies can be hard to be detected than their counterparts, and hence completeness is often addressed in terms of sersic index (large - elliptical, concentrated ; small - discs, diffuse light profiles). 
+
+There is another aspect of completeness that can play, especially when considering pairs of galaxies in close projected separations. The issue is that if you have sources close in projected separations, they can be blended and sometimes might not be fully recovered as a source. This causes a completeness issue as a function of projected separation. This is also partly because galaxies are not point sources but do have a size associated to them. Usually the minimum projected separation that can be probed depends on the redshift at which you want to test the completeness and the median sizes of the galaxies at that redshift. This estimate would just be a simple calculation. 
+
+The proper way of estimating completeness is to drop fake sources with known magnitudes into the image and try to recover them using the same source extractor parameter file, and see what is the fraction of objects recovered. This can be done as a function of projected separation (see papers). This procedure can be quite extensive and might take a while to get to. If possible see if studies that used the same data set have quoted anything on the similar lines before you employ this. 
+
+> Note to self : This is just a small explanation, maybe add more information.
+
+**4. What is the sample among which you want to constrain merging ?** :    
+Usually, the galaxy(galaxies) of interest are chosen to galaxy A (in above example). Usually studies employ a mass limit/magnitude limit above which they want to constrain the amount of merging happening (among these galaxies). Magnitude limit is usually representative of the most common (brightness wise) at a given redshift. It is also referred to as M* (See Schechter function). The mass or magnitude that can be chosen depends closely on the completeness limits of the survey. It is also closely linked to the kind of merging are you trying to probe (see above section). Here is how you figure out the limit : 
+
+1. What is the maximum boundary of your mass ratios? This is based on your decision of merging being probed. Lets call this MR_upper.  
+2. Figure out the stellar mass completeness M_c(z)of your survey/data. Usually this is as a function of redshift, from the above mentioned notes.     
+3. Now, you want to choose your minimum mass limit to be M_c(z_max)x MR_upper. M_c(z_max) is the stellar mass completeness limit at the maximum of the chosen redshift range. This means that you are complete to M_c masses out to redshift of z_max. Hence you can probe merging of galaxies among M_c(z_max)x MR_upper mass galaxies that have mass ratios upto MR_upper.
+
+**5. Deciding Max and Min probable projected separations** : 
 
 ###Finding Projected Pairs ###
 Conceptually, how to find this? As a start, first step is to select galaxies that have companions within close projected proximity. For example, let us consider galaxy A and i look for another galaxy within a specified projected separation to this galaxy. Let us say galaxy A has galaxy B in its close projected proximity (say 20 kpc). 
