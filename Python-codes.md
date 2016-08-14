@@ -37,6 +37,8 @@ def angularSeparation(obj1, obj2):
 ##Pair Identification function
 Link to the code [pair_identification_function.py](https://github.com/AgentM-GEG/GalaxyPairs/blob/master/pair_identification_function.py)
 
+>Note :  The galaxy.py file is key for the functioning of this file. Download this in the same folder as this function. Here is the link [galaxy.py](https://github.com/AgentM-GEG/GalaxyPairs/blob/master/galaxy.py)
+
 This code takes in two catalogs : 
 
 1. A galaxy catalog of interest, for which you want to find projected pairs. Usually this is a sample of galaxies that are above a mass/mag limit.
@@ -62,7 +64,7 @@ The header of the output file is as follows :
 # host and comp H band magnitudes
 # host and comp, lower and upper 68% limits (z errors)
 ```
-In addition, it uses a writeCSVfile function to write a comma-separated-file
+In addition, it uses a writeCSVfile function to write a comma-separated-file. 
 
 >Note : Please save the file pair_identification_function.py in the same folder as your file that will call this function. Also, included the writeCsvFile function internally so you dont have to download it. However, if you want to use it as a standalone, i suggest that it should also be in the same folder as whatever is calling it.
 
@@ -85,4 +87,8 @@ Here is an example of the data and how it should look like to be written success
 data= [[albert,2],[stephen,4],[erwin,6],[subrahmanyan,8]]
 WriteCsvFile.writeCsvFile(Users/something/something/file.csv, data)
 ```
+##Galaxy function
 
+This file/code has in build dependencies that are used to run the pair_identification.py file. I use the object oriented methodology, such that each galaxy is an object and it has several attributes such as ID, redshift, mass etc. This was mostly put in place by Joshua Cook, and i have double checked its usage.
+
+Here is the code [galaxy.py](https://github.com/AgentM-GEG/GalaxyPairs/blob/master/galaxy.py)
