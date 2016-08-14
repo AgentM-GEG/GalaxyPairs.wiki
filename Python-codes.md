@@ -132,3 +132,19 @@ boolean_array = gals_in_pairs.gals_in_pair(id_host,z_host,id_comp,z_comp,delta_z
 ```
 
 >Note : If you want other detailed information, email me regarding this.
+
+##CSV file handling and one liners
+
+**1. Opening a csv file** :  
+you can use numpy implementation called as genfromtxt to load a csv file.
+
+Here is the example :  
+```python
+import numpy as np
+data = np.genfromtxt(filename, dtype=None, names=True, delimiter =",")
+# dtype is data type
+# names = True/False indicate the presence of the header. Make sure this is appropriately set, otherwise can cause some trouble in you dependent codes.
+#delimiter indicating that each element is separated by a "comma"
+```
+
+>Note : People might want to use astropy implementation of tables, which i think is also really good.
