@@ -129,3 +129,5 @@ import gals_in_pairs
 boolean_array = gals_in_pairs.gals_in_pair(id_host,z_host,id_comp,z_comp,delta_z,mass_ratio,mass_host,mass_comp,zhostl68,zhostu68,zcompl68,zcompu68,z_criteria,counted_id1,counted_id2,field)
 
 ```
+
+>Note : If you want other detailed information, email me regarding this.
