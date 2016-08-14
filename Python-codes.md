@@ -148,3 +148,39 @@ data = np.genfromtxt(filename, dtype=None, names=True, delimiter =",")
 ```
 
 >Note : People might want to use astropy implementation of tables, which i think is also really good.
+
+**2. Parsing through the data** :  
+
+It is somewhat convenient that the delimiter is a "comma", and if your csv file has a header it is more straight forward to call stuff.  Lets say one of your columns is named "Mass", you can get the entire array of data by saying `data['Mass']`
+
+In a for loop you can something like this :  
+
+```python
+data = np.genfromtxt(filename, dtype=None, names=True, delimiter =",")
+for each in data:
+if each['Mass']>2E10:
+print each['ID']
+
+```
+
+There is another way of parsing through the data in a more fancy way using `numpy.where`. Here is a sample on how to do it :  
+
+```python
+hmag = info_data["Hmag"][np.where((info_data['zbest']>=z_lo) & (info_data['zbest']<=z_up) & (info_data['Hmag']!=99) & (np.log10(info_data['M_med'])<9.7))]
+```
+
+In the above example, you can get a subset of an array that contains magnitudes, by satisfying the conditions given inside the where() clause. 
+
+>Note : This is mostly useful for plotting purposes. Do not do any sorting on the arrays. That will destroy the order and makes the plots meaningless.
+
+**3. General one liners** :  
+
+If you want to be fancy in writing your code, you might want to write a 4-5 line code in one line and feel like tony stark after blowing up the bad guys :P . Here is an example :  
+
+```python
+[ each if each['Mass']>2E10 else each['Hmag']<=24 for each in data ]
+
+# this will basically create a subset of your main data with given conditions.
+```
+
+
