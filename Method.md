@@ -99,4 +99,25 @@ This information is at a sufficient level for you write your own code that does 
 
 >Note : Make sure you have thrown out bad galaxies or in other words, those that have bad data (using some flags etc.).
 
-In case you want to test your results against mine. Follow to this function outputs the projected pairs withing 50 kpc, given the two aforementioned catalogs.  
+In case you want to test your results against mine. Follow to this function outputs the projected pairs withing 50 kpc, given the two aforementioned catalogs. [pair_identification_function.py](https://github.com/AgentM-GEG/GalaxyPairs/wiki/Python-codes#pair-identification-function)
+
+##Counting Massive galaxies in Major Pairs : 
+
+Okay ! To this point, we have a catalog of projected pairs within 50 kpc projected separations. Now, remember they are just "projected" pairs and not all of them are truly close. Also, they are not limited in mass ratios. 
+
+Usually to spot the pairs that can be physically be close is to use a redshift proximity. It is a fancy way of saying that the two galaxies in close projected separation must also be close in redshift space. There are several implementations of this (read my paper lol !). Depending on your choice of mass ratio ranges you can select "major pairs".
+
+You might have a question, why are we counting massive galaxies in major pairs? The answer is there are two definitions of pair fractions, that can be used towards finding merger rates. They are as follows :  
+
+1. Fraction of massive galaxies in major pairs (N_c) : 
+In this process, let us say A is a massive galaxy (>2E10 Msun) and it has B,C,D,E in close projected proximity. Let us say E has mass ratio>4, hence you throw that out of the calculation. Now among the others, D does not satisfy the redshift proximity, hence you throw that out. Now among let us say B is also massive and C is not. Overall, you count A and B as the massive galaxies involved in major pairs. Divide this with total number of massive galaxies in the sample to get the fractions.  
+2. Fraction of major pairs (f_pairs) :  
+In this process, you count the number of major paired systems instead of galaxies. To do so, you count the companions that meet the criteria. Usually, this works out to be half of that of the above definition. 
+
+>Note : It is suggested that you include a process that flags galaxies with significantly large errors so that they don't satisfy due to their large errors.
+
+The best way is to write a function that goes to each entry and asks the necessary questions and gives you back if this passes all the criteria or not.
+
+>Note : Maintain a dynamic list that contains the galaxies that are counted. You can use this to make sure that a galaxy is not counted twice if it appears somewhere else in the list and satisfies all the criteria with another galaxy.
+
+You are encouraged to write your own code, for comparison to mine you can use this following code link
