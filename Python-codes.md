@@ -84,11 +84,48 @@ This is a short code that can be used to write arrays as csv files. It takes in 
 Here is an example of the data and how it should look like to be written successfully.
 
 ```python
-data= [[albert,2],[stephen,4],[erwin,6],[subrahmanyan,8]]
+data= [[albert,PE],[stephen,BH],[erwin,CAT],[subrahmanyan,SN]]
 WriteCsvFile.writeCsvFile(Users/something/something/file.csv, data)
+# get it? Lol :P
 ```
 ##Galaxy function
 
 This file/code has in build dependencies that are used to run the pair_identification.py file. I use the object oriented methodology, such that each galaxy is an object and it has several attributes such as ID, redshift, mass etc. This was mostly put in place by Joshua Cook, and i have double checked its usage.
 
 Here is the code [galaxy.py](https://github.com/AgentM-GEG/GalaxyPairs/blob/master/galaxy.py)
+
+## Galaxies in pairs function :  
+
+Link to the file [gals_in_pairs.py](https://github.com/AgentM-GEG/GalaxyPairs/blob/master/gals_in_pairs.py)
+
+>Note : Store this file in the same file that calls this function
+
+This function estimates the number of massive galaxies involved in major close pairs.
+
+The input is  : An array of data that corresponds to one entry in the projected pair catalog. The order is as follows :  
+
+```python
+order =[id_host,z_host,id_comp,z_comp,delta_z,mass_ratio,mass_host,mass_comp,zhostl68,zhostu68,zcompl68,zcompu68,z_criteria,counted_id1,counted_id2,field] 
+#Dont pass as an array, instead pass each element as an input, see below for example
+# Most of them are trivial.
+# z_criteria = 'Man' or 'B09' or 'Hybrid' (again read my paper :P)
+#counted_id1 and counted_id2 = dynamic list to be passed into the function to keep track of counted ids
+# field = 'UDS' or 'GDS' or etc.. see code. This is specific to mine, where the 3-sigma converged limits of the normalized redshift error distribution for each field are considered to flag galaxies with significantly large errors. You can do either of two things, firstly just give some field and ignore the raised flags or do the 3-sigma clipping on the specified distribution and use that here under a "custom" field.
+
+```
+The output is an array of boolean values that correspond to the following questions asked within the code :  
+
+```python
+bool_array = [is_host_massive,is_comp_massive,is_major,satisfy_redshift_proximity,which_redshift_host,which_redshift_comp,is_host_already_counted,is_comp_already_counted,id_host,id_comp,is_host_redshift_a_disaster,is_comp_redshift_a_disaster]
+
+# most of the names should be pretty straight forward
+# which_redshift is the redshift bin in which the host or companion reside (1-5) starting from z=0.5-1.0 to z= 2.5-3.0.
+# is_redshift_a_disaster_host = is when sigma_z_host > 3sigma_lim*(1+redshift_host); similarly for companion.
+```
+
+Usage of the function call is as follows :  
+```python
+import gals_in_pairs
+boolean_array = gals_in_pairs.gals_in_pair(id_host,z_host,id_comp,z_comp,delta_z,mass_ratio,mass_host,mass_comp,zhostl68,zhostu68,zcompl68,zcompu68,z_criteria,counted_id1,counted_id2,field)
+
+```
