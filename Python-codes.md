@@ -25,10 +25,11 @@ PS = cosmology['PS_kpc'] # Look at the code, you should find several estimates f
 Here is a simple code that is used to find the angular separation, given the RA and DEC of galaxies.
 ```python
 def angularSeparation(obj1, obj2):  
-    '''  
+    '''  initially coded by josh cook
+    # obj1 or obj2 = (RA1,DEC1) or (RA2,DEC2) in radians by construction
     Outputs the angular separation (radians) between object 1 and 2.  
     '''  
-    dRA = ((obj2[0] - obj1[0])**2)**(0.5)  
+    dRA = ((obj2[0] - obj1[0])**2)**(0.5)  # more straight forward to write abs()
     dDEC = ((obj2[1] - obj1[1])**2)**(0.5)  
     avgDEC = (obj1[1] + obj2[1]) / 2.0  
     return ((dDEC**2 + (dRA * np.cos(avgDEC))**2)**(0.5))
