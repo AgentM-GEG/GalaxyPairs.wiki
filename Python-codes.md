@@ -211,4 +211,67 @@ def confidenceInterval(x, n, confidence):
 ```
 > Note the error is symmetric. However you will see in some papers that they have upper and lower errors that are usually asymmetric. These are usually Poisson errors, and will be covered next
 
-  
+##Fits image manipulation :  
+
+Fits image manipulation is a powerful tool to have under your belt, especially in astronomy related research. Well defined modules have been designed in python to handle and manipulate the fits images. One such module is in `astropy`
+Here are some useful stuff that can be helpful while playing with a fits file.
+
+###1.Load a fits file :  
+
+Here is how you can load a fits file. 
+
+```python
+from astropy.io import fits
+image_data = fits.getdata(image_file,memmap=True)
+
+# if you are loading a big *** image file from a huge survey, then you might want to turn on your memory mapping to TRUE instead of loading the entire image into the RAM (Unless you have JARVIS ;) ).
+# Your image_data is a 2D array.
+```  
+
+###2. Header, WCS of the fits image :  
+
+The header and the World Coordinate system (WCS) are two really important aspects of a science FITS image that you want to use. It has important information that you want to use.
+
+Here is how you can get the header and the WCS object :  
+```python
+from astropy.wcs import WCS
+from astropy.io.fits import getheader
+
+wcs_image = WCS(image_file)
+header=getheader(image_file)
+
+```
+
+###3. Convert sky RA and DEC to pixel coordinates :  
+
+It is more appropriate to work in pixel system for some cases. In order to do that you need a conversion from one to the other. You use the information in the WCS object (you use the transformation matrix) for the conversion. Here is how you can code it up simply.
+
+```python
+wcs_image = WCS(image_file)
+x, y = wcs_image.wcs_world2pix(ra, dec,0) 
+
+# the '0' is the pixel offset to account for the indexing in different languages etc.
+```
+###4. Cut out small images :  
+This is a powerful tool to have knowledge of and probably can be used to make fancy images for you paper that are not from DS9. In here you just have a single line code that describes the cut out process. But on a whole you can write a wrapper, which will be introduced to you in separate section.
+
+Here is the code :  
+```python
+from astropy.nddata import Cutout2D
+cutout = Cutout2D(image_data, position,size,wcs_image)
+# position of the object in pixel coordinates
+#size (x,y) size in pixels of both length and breadth. 
+```
+###5. Okay ! Now how do i write a fits file :  
+
+You might say, cool ! how am i supposed to write this into a fits file that i want to open in DS9 or something? The answer is a short code which is as follows :  
+
+```python
+fits.writeto(cutout_save_location, cutout.data,clobber=True,header=cutout.wcs.to_header())
+
+#cutout.data is how you access the data of the cutout if you want to manipulate it.
+#clobber = True will overwrite if the file already exists. Good if you are trying to figure stuff out with a test file. Bad if you accidentally overwrite the original file (If you didn't read this ahead... ssshhh.. sorry :/ ).
+# cutout.wcs.to_header() is how you put the header information into the cutout so that whenever you reload it all the information about transformation matrices are preserved (otherwise python and DS9 wouldn't know jack when displaying)
+```
+
+
