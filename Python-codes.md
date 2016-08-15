@@ -274,4 +274,21 @@ fits.writeto(cutout_save_location, cutout.data,clobber=True,header=cutout.wcs.to
 # cutout.wcs.to_header() is how you put the header information into the cutout so that whenever you reload it all the information about transformation matrices are preserved (otherwise python and DS9 wouldn't know jack when displaying)
 ```
 
+##Sigma Clipping
 
+Let us say you dealing with some data and you have some items that have values lying too high or low in comparison to the median value. You don't want your results or data to be skewed by these outliers and might want to use that are in an acceptable deviation from the median or the mean value. To do so, the idea is basically to get rid of the crazy outliers that are certain standard deviations away from the median or mean values using an iterative process, hence calling itself as sigma clipping process. 
+
+Usually, if you are doing a 3sigma clipping, you sort the list you have from low to high (or other way round). 3sigma corresponds to 99.7%, hence you want to ~0.15% of the high end and 0.15% on the low end of your total sample. This process is repeated till you converge (on what? not sure entirely... someone needs to fill in, also check the explanation).
+
+I have a sample code that i found after some github searching. I will share it here. It works fine.
+
+The code can be found in this file [remove_outliers.py](https://github.com/AgentM-GEG/GalaxyPairs/blob/master/remove_outliers.py)
+
+The code is well written with comments. It should be pretty straight forward. Save this file in same folder as the calling file. You can call this function as follows
+
+```python
+import remove_outliers as ro
+sigma_clipped=ro.removeoutliers(np.array(to_be_clipped_data),nsigma=7, remove='both', center='median', niter=np.Inf, retind=False, verbose=False)
+ ```
+
+>Note : Have to properly cite the source
